@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const connectDB = require('./config/db');
 const itemRoutes = require('./routes/item.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
@@ -15,8 +16,15 @@ app.use(express.json());
 app.use('/api/items', itemRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
-app.get('/', (req, res) => {
-  res.json({ message: 'Campus Lost and Found Portal API' });
+const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
+app.use(express.static(frontendDist));
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path === '/api' || req.path.startsWith('/api/')) {
+    return next();
+  }
+  res.sendFile(path.join(frontendDist, 'index.html'), (error) => {
+    if (error) next(error);
+  });
 });
 
 app.use((req, res) => {

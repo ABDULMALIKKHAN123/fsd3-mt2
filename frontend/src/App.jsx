@@ -18,7 +18,7 @@ function App() {
         </Routes>
         <footer>
           <span>Campus Lost &amp; Found Portal</span>
-          <span>Roll Number: ______ &nbsp;|&nbsp; Name: ______</span>
+          <span>Roll Number: 2500320100024 &nbsp;|&nbsp; Name: Abdul Malik Khan</span>
         </footer>
       </div>
     </BrowserRouter>
