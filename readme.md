@@ -36,6 +36,17 @@ npm run dev
 
 The frontend uses `VITE_API_URL` and defaults to `http://localhost:5000/api`.
 
+## Deploy to Render
+
+The root `render.yaml` configures a single Render web service that builds the React app and serves it from Express alongside the REST API.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect the `fsd3-mt2` repository, and deploy.
+3. When prompted, provide `MONGO_URI` as a secret environment variable using your MongoDB Atlas connection string. Do not commit this value.
+4. In MongoDB Atlas, allow network access for the deployed Render service. Use a restricted IP range where possible.
+
+Render builds the frontend and backend together; the deployed frontend calls the API at `/api`.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
@@ -47,6 +58,6 @@ The frontend uses `VITE_API_URL` and defaults to `http://localhost:5000/api`.
 | DELETE | `/api/items/:id` | Delete an item |
 | GET | `/api/dashboard` | Get portal statistics |
 
-MongoDB database: `CampusLostFoundDB`
+MongoDB database: `cse13DB`
 
 MongoDB collection: `items`
